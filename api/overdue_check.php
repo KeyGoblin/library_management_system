@@ -30,6 +30,7 @@ $newOverdue = $db->query("
     WHERE v.status='prosrochena'
       AND NOT EXISTS (SELECT 1 FROM SHTRAF s WHERE s.vydacha_id=v.vydacha_id AND s.status='aktiven')
 ")->fetchAll();
+// test change
 
 foreach ($newOverdue as $loan) {
     $summa = $loan['dni_prosrochki'] * FINE_PER_DAY;
