@@ -3,13 +3,13 @@
 // Запуск: php /path/to/library/api/overdue_check.php
 // Cron: 5 0 * * * php /var/www/html/library/api/overdue_check.php
 
-define('RUNNING_AS_CLI', true);
-require_once __DIR__ . '/../config/database.php';
+//define('RUNNING_AS_CLI', true);
+//require_once __DIR__ . '/../config/database.php';
 
 $db = getDB();
 $updated = 0;
-$fined   = 0;
-$log = [];
+//$fined   = 0;
+//$log = [];
 
 $log[] = date('[Y-m-d H:i:s]') . " Запуск проверки просрочек...";
 
