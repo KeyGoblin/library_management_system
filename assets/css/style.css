@@ -1,0 +1,596 @@
+/* style.css — Bibliotēku pārvaldības sistēmas stils */
+
+/* Krāsu mainīgie */
+:root {
+    --bg-dark:      #1a1f2e;
+    --bg-card:      #242938;
+    --bg-sidebar:   #1e2333;
+    --accent:       #3b82f6;
+    --accent-hover: #2563eb;
+    --success:      #22c55e;
+    --warning:      #f59e0b;
+    --danger:       #ef4444;
+    --orange:       #f97316;
+    --text-main:    #e2e8f0;
+    --text-muted:   #94a3b8;
+    --border:       #2d3748;
+    --sidebar-w:    250px;
+}
+
+/* Pamata iestatījumi */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-size: 14px;
+    min-height: 100vh;
+}
+
+/* ── Sānjosla ───────────────────────────────────────── */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    padding: 20px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sidebar-logo .logo-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.sidebar-logo h1 {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.sidebar-logo span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.sidebar-user {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.user-info .name {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.user-info .role {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+nav {
+    flex: 1;
+    padding: 8px 0;
+}
+
+.nav-section {
+    padding: 10px 16px 4px;
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-left: 3px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+.nav-link.active {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-left-color: var(--accent);
+}
+
+.nav-link .icon {
+    font-size: 15px;
+    width: 18px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-footer a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--danger);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.sidebar-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ── Galvenais saturs ───────────────────────────────── */
+.main-content {
+    margin-left: var(--sidebar-w);
+    padding: 24px;
+    min-height: 100vh;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-title {
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ── Kartiņas ───────────────────────────────────────── */
+.glass-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* ── KPI kartiņas ───────────────────────────────────── */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.kpi-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+}
+
+.kpi-card .label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.kpi-card .value {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.kpi-card .sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.kpi-card.blue   .value { color: var(--accent); }
+.kpi-card.green  .value { color: var(--success); }
+.kpi-card.yellow .value { color: var(--warning); }
+.kpi-card.red    .value { color: var(--danger); }
+
+/* ── Tabulas ────────────────────────────────────────── */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th {
+    background-color: #2d3748;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background-color: #2a3040;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr.overdue-row td {
+    border-left: 3px solid var(--danger);
+}
+
+tr.warn-row td {
+    border-left: 3px solid var(--warning);
+}
+
+/* ── Statusa žetoni ─────────────────────────────────── */
+.status-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-active   { background-color: #14532d; color: #86efac; }
+.status-returned { background-color: #1e3a5f; color: #93c5fd; }
+.status-warning  { background-color: #451a03; color: #fcd34d; }
+.status-orange   { background-color: #431407; color: #fdba74; }
+.status-danger   { background-color: #450a0a; color: #fca5a5; }
+.status-blocked  { background-color: #1e293b; color: #94a3b8; }
+
+/* ── Pogas ──────────────────────────────────────────── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+}
+
+.btn-success {
+    background-color: #15803d;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #166534;
+}
+
+.btn-danger {
+    background-color: #b91c1c;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #991b1b;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+.btn-ghost:hover {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+/* ── Formas ─────────────────────────────────────────── */
+.form-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.form-grid-2 { grid-template-columns: 1fr 1fr; }
+.form-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+input, select, textarea {
+    background-color: #2d3748;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    color: var(--text-main);
+    font-size: 14px;
+    width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+select option {
+    background-color: #2d3748;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ── Meklēšanas josla ───────────────────────────────── */
+.search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.search-bar input  { flex: 1; min-width: 200px; }
+.search-bar select { min-width: 140px; }
+
+/* ── Pieteikšanās lapa ──────────────────────────────── */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 36px;
+}
+
+.login-card h1 {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.login-card p {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.login-logo {
+    text-align: center;
+    font-size: 44px;
+    margin-bottom: 14px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+.login-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.login-meta {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.login-meta a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ── Paziņojumi ─────────────────────────────────────── */
+.alert {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    border-left: 4px solid;
+}
+
+.alert-danger  {
+    background-color: #450a0a;
+    border-color: var(--danger);
+    color: #fca5a5;
+}
+
+.alert-success {
+    background-color: #14532d;
+    border-color: var(--success);
+    color: #86efac;
+}
+
+.alert-info {
+    background-color: #1e3a5f;
+    border-color: var(--accent);
+    color: #93c5fd;
+}
+
+/* ── Žetons skaitītājs izvēlnē ──────────────────────── */
+.badge {
+    background-color: var(--danger);
+    color: #fff;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 7px;
+    margin-left: auto;
+}
+
+/* ── Statistikas grafiki ────────────────────────────── */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.chart-wrap {
+    position: relative;
+    height: 260px;
+}
+
+/* ── Grāmatu katalogs (kartiņu izkārtojums) ─────────── */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+}
+
+.book-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.book-card .book-icon {
+    font-size: 36px;
+    text-align: center;
+    padding: 10px 0;
+}
+
+.book-card h3 {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.book-card .book-author {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.book-card .book-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    flex: 1;
+}
+
+.book-card .book-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+/* ── Adaptivitāte ───────────────────────────────────── */
+@media (max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 16px;
+    }
+    .form-grid-2,
+    .form-grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
